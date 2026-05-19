@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>S.O. Madialo Advocates | Legal Excellence in Kenya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D28A;
+    --gold-dark: #8B6914;
+    --ink: #0E0E0E;
+    --ink-soft: #2A2A2A;
+    --cream: #F7F3ED;
+    --cream-dark: #EDE7DC;
+    --charcoal: #3A3632;
+    --muted: #7A7068;
+    --white: #FFFFFF;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --nav-h: 80px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    background: rgba(14,14,14,0.92);
+    backdrop-filter: blur(12px);
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .nav-logo span {
+    display: block;
+    font-size: 10px;
+    font-family: var(--sans);
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cta {
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 8px 22px;
+    border-radius: 2px;
+    opacity: 1 !important;
+    transition: background 0.2s, color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--ink) !important;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 40%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      linear-gradient(160deg, rgba(14,14,14,0) 30%, rgba(14,14,14,0.95) 100%),
+      url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600&q=80') center/cover no-repeat;
+  }
+
+  .hero-rule {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 500;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(247,243,237,0.65);
+    max-width: 420px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.3s ease both;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    margin-top: 44px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 14px 36px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-ghost {
+    color: var(--cream);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-ghost:hover { opacity: 1; }
+
+  .btn-ghost::after {
+    content: '→';
+    font-size: 14px;
+    transition: transform 0.2s;
+  }
+
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    right: 60px;
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 60px; }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--cream);
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about .section-title { color: var(--ink); }
+  .about .section-tag { color: var(--gold-dark); }
+
+  .about-body {
+    font-size: 15px;
+    color: var(--charcoal);
+    line-height: 1.85;
+  }
+
+  .about-body p + p { margin-top: 16px; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .stat-box {
+    background: var(--white);
+    padding: 36px 28px;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .stat-num sup { font-size: 24px; }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── PRACTICE AREAS ─── */
+  .practices {
+    background: var(--ink);
+  }
+
+  .practices-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .practices-intro {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 320px;
+    line-height: 1.8;
+  }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .practice-card {
+    background: var(--ink-soft);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .practice-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .practice-card:hover { background: #1A1714; }
+  .practice-card:hover::before { transform: scaleX(1); }
+
+  .practice-num {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 24px;
+    letter-spacing: 0.1em;
+  }
+
+  .practice-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .practice-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .practice-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ─── TEAM ─── */
+  .team {
+    background: #141210;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+  }
+
+  .team-card {
+    position: relative;
+  }
+
+  .team-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    background: var(--charcoal);
+    position: relative;
+  }
+
+  .team-img-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, #2A2520 0%, #1A1510 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .team-img-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(14,14,14,0.8) 100%);
+  }
+
+  .team-initials {
+    font-family: var(--serif);
+    font-size: 64px;
+    color: rgba(201,168,76,0.2);
+    z-index: 1;
+  }
+
+  .team-info {
+    padding: 20px 0 8px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    margin-top: 16px;
+  }
+
+  .team-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--cream);
+  }
+
+  .team-role {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+
+  .team-bio {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.7;
+  }
+
+  /* ─── WHY US ─── */
+  .why {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .why .section-title { color: var(--ink); }
+  .why .section-tag { color: var(--gold-dark); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 56px;
+  }
+
+  .why-item { border-top: 1px solid rgba(0,0,0,0.12); padding-top: 28px; }
+
+  .why-num {
+    font-family: var(--serif);
+    font-size: 40px;
+    color: var(--gold-dark);
+    opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .why-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .why-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info { padding-top: 8px; }
+
+  .contact-detail {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .contact-val {
+    font-size: 14px;
+    color: var(--cream);
+    opacity: 0.8;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--cream);
+    padding: 12px 16px;
+    font-family: var(--sans);
+    font-size: 14px;
+    border-radius: 0;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .form-select { appearance: none; cursor: pointer; }
+
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 16px 40px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    align-self: flex-start;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #070706;
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  .footer-links a:hover { opacity: 1; }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px 0 32px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .hero { padding: 0 24px 64px; }
+    .hero h1 { font-size: 48px; }
+    .about, .contact { grid-template-columns: 1fr; gap: 48px; }
+    .practice-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .practices-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .scroll-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    S.O. Madialo Advocates
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#contact" class="nav-cta">Consult Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-tag">Advocates · Kisumu, Kenya</p>
+  <h1>The law, <em>precisely</em><br>in your corner.</h1>
+  <p class="hero-sub">S.O. Madialo Advocates brings rigorous legal expertise and unwavering commitment to clients across Kenya and beyond.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Request a Consultation</a>
+  </div>
+  <span class="scroll-hint">Scroll</span>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <p class="section-tag">Who We Are</p>
+    <h2 class="section-title">A tradition of legal <em>excellence</em></h2>
+    <div class="gold-divider"></div>
+    <div class="about-body">
+      <p>S.O. Madialo Advocates is a premier Kisumu-based law firm committed to delivering sophisticated legal counsel with precision, integrity, and a client-first philosophy.</p>
+      <p>Founded on the belief that every client deserves top-tier representation, we have built a reputation for navigating complex legal landscapes with confidence and clarity — serving clients across Kisumu, the Lake Region, and beyond.</p>
+      <p>We are fully registered and recognized by the Law Society of Kenya, committed to the highest standards of professional practice and ethical conduct.</p>
+    </div>
+  </div>
+  <div class="about-stats">
+    <div class="stat-box">
+      <div class="stat-num">10<sup>+</sup></div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">100<sup>%</sup></div>
+      <div class="stat-label">Client Commitment</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <p class="section-tag">The Team</p>
+  <h2 class="section-title">Meet Our <em>People</em></h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-img-placeholder">
+        <span class="team-initials">SM</span>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Sylvester Madialo</div>
+        <div class="team-role">Advocate</div>
+        <p class="team-bio">Advocate of the High Court of Kenya and the founding partner of S.O. Madialo Advocates. Sylvester brings extensive experience in litigation, corporate law, and dispute resolution, serving clients across Kisumu and the wider Lake Region.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-img-placeholder">
+        <span class="team-initials">DO</span>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Dick Osala</div>
+        <div class="team-role">Advocate</div>
+        <p class="team-bio">Advocate of the High Court of Kenya with broad expertise in civil litigation, conveyancing, and commercial law. Dick is committed to achieving the best outcomes for every client the firm represents.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-img-placeholder">
+        <span class="team-initials">EA</span>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Ezekiel Akula</div>
+        <div class="team-role">Clerk</div>
+        <p class="team-bio">Ezekiel provides essential administrative and procedural support, ensuring the smooth day-to-day operations of the firm and timely handling of court filings and processes.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-img-placeholder">
+        <span class="team-initials">M</span>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Mildred</div>
+        <div class="team-role">Secretary</div>
+        <p class="team-bio">Mildred is the first point of contact for all clients of S.O. Madialo Advocates, providing warm, professional front-office support and keeping the firm running efficiently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <p class="section-tag">Get In Touch</p>
+    <h2 class="section-title">Schedule a <em>Consultation</em></h2>
+    <div class="gold-divider"></div>
+    <div class="contact-detail">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Office Address</div>
+        <div class="contact-val">Kisumu, Kenya<br><span style="opacity:0.5;font-size:12px;">Full address to be confirmed</span></div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-val">+254 700 000 000</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">info@somadialoadvocates.co.ke</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <div class="contact-label">Office Hours</div>
+        <div class="contact-val">Monday – Friday: 8:00 AM – 5:30 PM<br>Saturday: By Appointment</div>
+      </div>
+    </div>
+  </div>
+
+  <form class="contact-form" onsubmit="return false;">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input class="form-input" type="text" placeholder="John" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <input class="form-input" type="text" placeholder="Doe" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" type="email" placeholder="john@example.com" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input class="form-input" type="tel" placeholder="+254 7XX XXX XXX" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Brief Description of Your Matter</label>
+      <textarea class="form-textarea" placeholder="Please briefly describe your legal matter so we can best prepare for your consultation…"></textarea>
+    </div>
+    <button class="form-submit" type="submit">Send Enquiry →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">S.O. Madialo Advocates</div>
+  <p class="footer-copy">© 2025 S.O. Madialo Advocates. All rights reserved. | Law Society of Kenya Registered</p>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
